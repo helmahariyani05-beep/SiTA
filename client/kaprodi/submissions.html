@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kelola Pengajuan Judul — SiTA Kaprodi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="navbarHost"></div>
+
+    <main class="container py-4 sita-main">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Daftar Pengajuan Tugas Akhir</h1>
+                <p class="text-secondary mb-0">Tinjau pengajuan periode aktif, lihat riwayat, lalu setujui atau tolak pengajuan berstatus PENDING.</p>
+            </div>
+            <div id="periodBadgeHost"></div>
+        </div>
+
+        <div id="submissionsAlert"></div>
+
+        <div class="sita-card p-3 p-md-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="btn-group" role="group" aria-label="Filter status pengajuan" id="statusFilterGroup">
+                    <button type="button" class="btn btn-outline-primary" data-status="PENDING">PENDING</button>
+                    <button type="button" class="btn btn-outline-primary" data-status="APPROVED">APPROVED</button>
+                    <button type="button" class="btn btn-outline-primary" data-status="REJECTED">REJECTED</button>
+                    <button type="button" class="btn btn-outline-primary" data-status="ALL">Semua</button>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="input-group" style="max-width: 300px;">
+                        <span class="input-group-text bg-white">Cari</span>
+                        <input id="submissionSearch" type="search" class="form-control" placeholder="Judul, mahasiswa, NIM, dosen...">
+                    </div>
+                    <button id="refreshSubmissionsBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                        Muat Ulang
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="submissionsList">
+            <div class="sita-card p-4 text-secondary">Memuat daftar pengajuan...</div>
+        </div>
+    </main>
+
+    <!-- Modal Detail & Riwayat Pengajuan -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="detailModalLabel">Detail &amp; Riwayat Pengajuan</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body" id="detailModalBody"></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Konfirmasi Persetujuan -->
+    <div class="modal fade" id="approveModal" tabindex="-1" aria-labelledby="approveModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="approveModalLabel">Konfirmasi Persetujuan Pengajuan</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="approveModalAlert"></div>
+                    <p class="mb-2">Setujui pengajuan tugas akhir berikut?</p>
+                    <div class="border rounded-3 p-3 bg-light small mb-3">
+                        <div class="fw-semibold mb-1" id="approveTitle">-</div>
+                        <div>Mahasiswa: <strong id="approveStudent">-</strong></div>
+                        <div>Dosen Pembimbing: <strong id="approveLecturer">-</strong></div>
+                    </div>
+                    <div class="alert alert-warning small mb-0">
+                        Persetujuan menggunakan 1 slot kuota dosen pada periode aktif dan bersifat final (tidak dapat dibatalkan).
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button id="confirmApproveBtn" type="button" class="btn btn-success">Ya, Setujui</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Penolakan Pengajuan -->
+    <div class="modal fade" id="rejectModal" tabindex="-1" aria-labelledby="rejectModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="rejectForm" novalidate>
+                    <input type="hidden" id="rejectSubmissionId">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5 fw-bold" id="rejectModalLabel">Tolak Pengajuan Judul</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="rejectModalAlert"></div>
+                        <div class="border rounded-3 p-3 bg-light small mb-3">
+                            <div class="fw-semibold mb-1" id="rejectTitle">-</div>
+                            <div>Mahasiswa: <strong id="rejectStudent">-</strong></div>
+                            <div>Dosen Pembimbing: <strong id="rejectLecturer">-</strong></div>
+                        </div>
+                        <div class="mb-1">
+                            <label for="rejectionReason" class="form-label fw-medium">Alasan Penolakan <span class="text-danger">*</span></label>
+                            <textarea
+                                id="rejectionReason"
+                                class="form-control"
+                                rows="4"
+                                maxlength="500"
+                                placeholder="Tuliskan alasan penolakan yang jelas agar mahasiswa dapat memperbaiki dan mengajukan ulang..."
+                                required
+                            ></textarea>
+                            <div class="d-flex justify-content-between form-text">
+                                <span>Wajib diisi (maksimal 500 karakter).</span>
+                                <span id="rejectReasonCounter">0 / 500</span>
+                            </div>
+                            <div class="invalid-feedback">Alasan penolakan wajib diisi.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button id="confirmRejectBtn" type="submit" class="btn btn-danger">Tolak Pengajuan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="sita-footer py-3 mt-4">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>SiTA — Panel Kaprodi</span>
+            <span>Status APPROVED dan REJECTED bersifat terminal pada pengajuan terkait.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/ui.js?v=20261213-student-photo"></script>
+    <script src="../assets/js/auth.js?v=20261213-kaprodi-profile"></script>
+    <script src="../assets/js/kaprodi-submissions.js?v=20261213-student-photo"></script>
+</body>
+</html>

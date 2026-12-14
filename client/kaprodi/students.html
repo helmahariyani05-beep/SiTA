@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manajemen Mahasiswa — SiTA Kaprodi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="navbarHost"></div>
+
+    <main class="container py-4 sita-main">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Manajemen Mahasiswa</h1>
+                <p class="text-secondary mb-0">Kelola akun mahasiswa dan data akademik untuk pengajuan tugas akhir.</p>
+            </div>
+            <button id="openAddStudentBtn" type="button" class="btn btn-primary">
+                + Tambah Mahasiswa
+            </button>
+        </div>
+
+        <div id="studentsAlert"></div>
+
+        <div class="sita-card p-3 p-md-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div class="input-group" style="max-width: 360px;">
+                    <span class="input-group-text bg-white">Cari</span>
+                    <input id="studentSearch" type="search" class="form-control" placeholder="NIM, nama, username, atau prodi...">
+                </div>
+                <button id="refreshStudentsBtn" type="button" class="btn btn-outline-secondary btn-sm">
+                    Muat Ulang
+                </button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>NIM</th>
+                            <th>Nama Mahasiswa</th>
+                            <th>Username</th>
+                            <th>Program Studi</th>
+                            <th class="text-center">Status Akun</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-secondary">Memuat data mahasiswa...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Tambah Mahasiswa -->
+    <div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="addStudentForm" novalidate>
+                    <div class="modal-header">
+                        <h2 class="modal-title h5 fw-bold" id="addStudentModalLabel">Tambah Akun Mahasiswa</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="addStudentAlert"></div>
+                        <div class="mb-3">
+                            <label for="addUsername" class="form-label fw-medium">Username <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addUsername" minlength="3" maxlength="50" pattern="^[A-Za-z0-9._-]+$" required>
+                            <div class="form-text">3–50 karakter (huruf, angka, titik, garis bawah, atau tanda hubung).</div>
+                            <div class="invalid-feedback">Username wajib 3–50 karakter (huruf, angka, ., _, -).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addPassword" class="form-label fw-medium">Password <span class="text-danger">*</span></label>
+                            <input type="password" class="form-control" id="addPassword" minlength="8" maxlength="72" required>
+                            <div class="form-text">Minimal 8 karakter (maksimal 72 byte).</div>
+                            <div class="invalid-feedback">Password minimal 8 karakter.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addNim" class="form-label fw-medium">NIM <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addNim" maxlength="20" pattern="^[A-Za-z0-9]+$" required>
+                            <div class="invalid-feedback">NIM wajib diisi (maksimal 20 karakter alfanumerik).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addName" class="form-label fw-medium">Nama Lengkap <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addName" maxlength="100" required>
+                            <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+                        </div>
+                        <div class="mb-1">
+                            <label for="addStudyProgram" class="form-label fw-medium">Program Studi <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="addStudyProgram" maxlength="100" required>
+                            <div class="invalid-feedback">Program studi wajib diisi.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button id="addStudentSubmitBtn" type="submit" class="btn btn-primary">Simpan Akun</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Mahasiswa -->
+    <div class="modal fade" id="editStudentModal" tabindex="-1" aria-labelledby="editStudentModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="editStudentForm" novalidate>
+                    <input type="hidden" id="editStudentId">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5 fw-bold" id="editStudentModalLabel">Ubah Data Akademik Mahasiswa</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="editStudentAlert"></div>
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">Username Akun</label>
+                            <input type="text" class="form-control bg-light" id="editUsernameDisplay" readonly disabled>
+                            <div class="form-text">Endpoint ini hanya mengubah data akademik (NIM, nama, program studi).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editNim" class="form-label fw-medium">NIM <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editNim" maxlength="20" pattern="^[A-Za-z0-9]+$" required>
+                            <div class="invalid-feedback">NIM wajib diisi (maksimal 20 karakter alfanumerik).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editName" class="form-label fw-medium">Nama Lengkap <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editName" maxlength="100" required>
+                            <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+                        </div>
+                        <div class="mb-1">
+                            <label for="editStudyProgram" class="form-label fw-medium">Program Studi <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="editStudyProgram" maxlength="100" required>
+                            <div class="invalid-feedback">Program studi wajib diisi.</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button id="editStudentSubmitBtn" type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="sita-footer py-3 mt-4">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>SiTA — Panel Kaprodi</span>
+            <span>Pembuatan akun mahasiswa menyimpan data Users dan Students secara transaksional.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/ui.js?v=20261213-student-photo"></script>
+    <script src="../assets/js/auth.js?v=20261213-kaprodi-profile"></script>
+    <script src="../assets/js/kaprodi-students.js?v=20261213-student-photo"></script>
+</body>
+</html>

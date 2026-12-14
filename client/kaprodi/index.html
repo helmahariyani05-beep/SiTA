@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard Kaprodi — SiTA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div id="navbarHost"></div>
+
+    <main class="container py-4 sita-main">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">Dashboard Kaprodi</h1>
+                <p id="periodDateRange" class="text-secondary mb-0">Memuat informasi periode tugas akhir aktif...</p>
+            </div>
+            <div id="periodBadgeHost"></div>
+        </div>
+
+        <div id="dashboardAlert"></div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-sm-6 col-xl-3">
+                <div class="sita-stat-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <div class="text-secondary small">Total Pengajuan</div>
+                        <span class="sita-stat-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M9.5 0a.5.5 0 0 1 .5.5.5.5 0 0 0 .5.5.5.5 0 0 1 .5.5V2a.5.5 0 0 1-.5.5h-5A.5.5 0 0 1 5 2v-.5a.5.5 0 0 1 .5-.5.5.5 0 0 0 .5-.5.5.5 0 0 1 .5-.5z"/>
+                                <path d="M3 2.5a.5.5 0 0 1 .5-.5H4a.5.5 0 0 0 0-1h-.5A1.5 1.5 0 0 0 2 2.5v12A1.5 1.5 0 0 0 3.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 12.5 1H12a.5.5 0 0 0 0 1h.5a.5.5 0 0 1 .5.5v12a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5z"/>
+                                <path d="M10 7a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0zm-6 4a1 1 0 1 1 2 0v1a1 1 0 1 1-2 0zm4-3a1 1 0 0 0-1 1v3a1 1 0 1 0 2 0V9a1 1 0 0 0-1-1"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div id="statTotal" class="h3 fw-bold mb-1">-</div>
+                    <div class="small text-secondary mb-2">Rincian status pada periode aktif</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="badge text-bg-warning text-dark">PENDING <span id="statPendingInline">0</span></span>
+                        <span class="badge text-bg-success">APPROVED <span id="statApprovedInline">0</span></span>
+                        <span class="badge text-bg-danger">REJECTED <span id="statRejectedInline">0</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="sita-stat-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <div class="text-secondary small">Perlu Ditindaklanjuti</div>
+                        <span class="sita-stat-icon sita-stat-icon-warning" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M2.5 15a.5.5 0 1 1 0-1h1v-1a4.5 4.5 0 0 1 2.557-4.06c.29-.139.443-.377.443-.59v-.7c0-.213-.154-.451-.443-.59A4.5 4.5 0 0 1 3.5 3V2h-1a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-1v1a4.5 4.5 0 0 1-2.557 4.06c-.29.139-.443.377-.443.59v.7c0 .213.154.451.443.59A4.5 4.5 0 0 1 12.5 13v1h1a.5.5 0 0 1 0 1zm2-13v1c0 .537.12 1.045.337 1.5h6.326c.216-.455.337-.963.337-1.5V2zm3 6.35c0 .701-.478 1.236-1.011 1.492A3.5 3.5 0 0 0 4.5 13s.866-1.299 3-1.48zm1 0v3.17c2.134.181 3 1.48 3 1.48a3.5 3.5 0 0 0-1.989-3.158C8.978 9.586 8.5 9.052 8.5 8.351z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div id="statPending" class="h3 fw-bold text-warning-emphasis mb-1">-</div>
+                    <div id="statSubmissionsSummary" class="small text-secondary mb-2">Memuat...</div>
+                    <a href="submissions.html?status=PENDING" class="small fw-semibold text-decoration-none">Tinjau antrean <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="sita-stat-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <div class="text-secondary small">Kuota Dosen</div>
+                        <span class="sita-stat-icon sita-stat-icon-info" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div id="statQuota" class="h3 fw-bold text-primary mb-1">-</div>
+                    <div class="small text-secondary mb-2">Terpakai dari total kuota periode aktif</div>
+                    <div id="statQuotaProgress" class="progress sita-progress" role="progressbar" aria-label="Penggunaan kuota dosen" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                        <div id="statQuotaBar" class="progress-bar bg-primary" style="width: 0%"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small text-secondary mt-1">
+                        <span id="statQuotaRemaining">Memuat...</span>
+                        <span id="statQuotaPercent"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-xl-3">
+                <div class="sita-stat-card p-3 h-100">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <div class="text-secondary small">Dosen &amp; Mahasiswa</div>
+                        <span class="sita-stat-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8.211 2.047a.5.5 0 0 0-.422 0l-7.5 3.5a.5.5 0 0 0 .025.917l7.5 3a.5.5 0 0 0 .372 0L14 7.14V13a1 1 0 0 0-1 1v2h3v-2a1 1 0 0 0-1-1V6.739l.686-.275a.5.5 0 0 0 .025-.917zM8 8.46 1.758 5.965 8 3.052l6.242 2.913z"/>
+                                <path d="M4.176 9.032a.5.5 0 0 0-.656.327l-.5 1.7a.5.5 0 0 0 .294.605l4.5 1.8a.5.5 0 0 0 .372 0l4.5-1.8a.5.5 0 0 0 .294-.605l-.5-1.7a.5.5 0 0 0-.656-.327L8 10.466zm-.068 1.873.22-.748 3.496 1.311a.5.5 0 0 0 .352 0l3.496-1.311.22.748L8 12.46z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div id="statLecturers" class="h3 fw-bold mb-1">-</div>
+                    <div id="statStudents" class="small text-secondary mb-0">Memuat...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="sita-card p-4 h-100">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">Perlu Ditindaklanjuti</h2>
+                            <p class="small text-secondary mb-0">Pengajuan berstatus PENDING menunggu keputusan Kaprodi.</p>
+                        </div>
+                        <a href="submissions.html?status=PENDING" class="btn btn-sm btn-primary">Kelola Pengajuan</a>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <span id="pendingQueueBadge" class="badge rounded-pill text-bg-warning text-dark">Memuat...</span>
+                        <span id="pendingQueueMeta" class="small text-secondary"></span>
+                    </div>
+                    <div id="pendingSubmissionsList">
+                        <div class="text-secondary">Memuat antrean pengajuan...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="sita-card p-4 h-100">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">Kuota Dosen</h2>
+                            <p class="small text-secondary mb-0">Pemakaian kuota bimbingan pada periode aktif.</p>
+                        </div>
+                        <a href="lecturers.html" class="btn btn-sm btn-outline-primary">Atur Kuota</a>
+                    </div>
+                    <div id="lecturerQuotaMeta" class="small text-secondary mb-3"></div>
+                    <div id="lecturerQuotaSummary">
+                        <div class="text-secondary">Memuat kuota dosen...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="sita-footer py-3 mt-4">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>SiTA — Panel Kaprodi</span>
+            <span>Periode aktif dikelola melalui database; tidak ada pembatalan APPROVED.</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script>
+    <script src="../assets/js/ui.js?v=20261213-student-photo"></script>
+    <script src="../assets/js/auth.js?v=20261213-kaprodi-profile"></script>
+    <script src="../assets/js/kaprodi-dashboard.js?v=20261213-student-photo"></script>
+</body>
+</html>

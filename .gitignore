@@ -1,0 +1,23 @@
+# Dependensi / build (jika nanti ditambahkan)
+node_modules/
+vendor/
+dist/
+build/
+
+# File environment, rahasia, dan log
+.env
+.env.*
+*.local
+*.log
+
+# File sistem operasi / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Unggahan pengguna bersifat data pribadi: jangan dipublikasikan
+client/assets/uploads/profiles/*

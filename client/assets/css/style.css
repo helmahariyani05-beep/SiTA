@@ -1,0 +1,1493 @@
+:root {
+    --sita-meadow: #0C6038;
+    --sita-meadow-dark: #094A2B;
+    --sita-mustard: #808847;
+    --sita-mustard-dark: #697038;
+    --sita-peach: #F1D2A1;
+    --sita-peach-soft: #FBF0DC;
+    --sita-outerspace: #2B4C59;
+    --sita-outerspace-dark: #1F3943;
+
+    --sita-primary: var(--sita-meadow);
+    --sita-primary-dark: var(--sita-meadow-dark);
+    --sita-surface: #FCF9F2;
+    --sita-surface-soft: #F7F1E3;
+    --sita-card-bg: #FFFFFF;
+    --sita-border: #E5DEC9;
+    --sita-text: #1F2E35;
+    --sita-text-muted: #526770;
+    --sita-danger: #B83B3B;
+    --sita-danger-dark: #962E2E;
+
+    --bs-primary: #0C6038;
+    --bs-primary-rgb: 12, 96, 56;
+    --bs-secondary: #2B4C59;
+    --bs-secondary-rgb: 43, 76, 89;
+    --bs-success: #0C6038;
+    --bs-success-rgb: 12, 96, 56;
+    --bs-warning: #F1D2A1;
+    --bs-warning-rgb: 241, 210, 161;
+    --bs-danger: #B83B3B;
+    --bs-danger-rgb: 184, 59, 59;
+    --bs-body-bg: var(--sita-surface);
+    --bs-body-color: var(--sita-text);
+    --bs-border-color: var(--sita-border);
+    --bs-link-color: var(--sita-meadow);
+    --bs-link-hover-color: var(--sita-meadow-dark);
+}
+
+body {
+    background-color: var(--sita-surface);
+    color: var(--sita-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    color: var(--sita-outerspace-dark);
+}
+
+.text-secondary {
+    color: var(--sita-text-muted) !important;
+}
+
+.text-primary {
+    color: var(--sita-meadow) !important;
+}
+
+.bg-light {
+    background-color: var(--sita-surface-soft) !important;
+}
+
+.bg-primary {
+    background-color: var(--sita-meadow) !important;
+}
+
+/* Sidebar navigation */
+.sita-mobile-topbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1035;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    padding: 0.45rem 1rem;
+    background-color: var(--sita-meadow);
+    color: #FFFFFF;
+    box-shadow: 0 2px 12px rgba(2, 24, 15, 0.25);
+}
+
+.sita-sidebar-toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    border-radius: 0.55rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    transition: background-color 0.15s ease;
+}
+
+.sita-sidebar-toggle:hover,
+.sita-sidebar-toggle:focus-visible {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.sita-sidebar-toggle svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.sita-mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.sita-mobile-brand:hover {
+    color: #FFFFFF;
+}
+
+.sita-mobile-logo {
+    width: 6rem;
+    height: auto;
+    aspect-ratio: 1005 / 381;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.sita-role-badge {
+    margin-left: auto;
+    background-color: var(--sita-peach) !important;
+    color: var(--sita-outerspace-dark) !important;
+    font-weight: 600;
+}
+
+.sita-sidebar {
+    --sita-sidebar-width: 272px;
+    width: var(--sita-sidebar-width);
+    max-width: var(--sita-sidebar-width);
+    background-color: var(--sita-meadow) !important;
+    background-image: linear-gradient(180deg, var(--sita-meadow) 0%, var(--sita-meadow-dark) 100%) !important;
+    color: #FFFFFF;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sita-sidebar-header {
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sita-sidebar-header .offcanvas-title {
+    color: #FFFFFF;
+}
+
+.sita-sidebar-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding: 1.15rem 1rem 1rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sita-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.1rem 0.25rem 0.9rem;
+    color: #FFFFFF;
+    text-align: center;
+    text-decoration: none;
+}
+
+.sita-sidebar-brand:hover {
+    color: #FFFFFF;
+}
+
+.sita-sidebar-logo {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    aspect-ratio: 1005 / 381;
+    object-fit: cover;
+    object-position: center;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.sita-sidebar-brand-subtitle {
+    display: block;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.02em;
+}
+
+.sita-sidebar-role {
+    align-self: flex-start;
+    margin: 0 0.35rem 1.1rem;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid rgba(241, 210, 161, 0.35);
+    border-radius: 999px;
+    background-color: rgba(241, 210, 161, 0.2);
+    color: var(--sita-peach);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.sita-sidebar-nav {
+    flex: 1 1 auto;
+}
+
+.sita-sidebar-nav-label {
+    display: block;
+    margin: 0 0.5rem 0.45rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sita-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.62rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.93rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sita-sidebar-link:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sita-sidebar-link.active {
+    color: #FFFFFF;
+    background-color: rgba(241, 210, 161, 0.18);
+    border-color: rgba(241, 210, 161, 0.28);
+    box-shadow: inset 3px 0 0 var(--sita-peach);
+    font-weight: 600;
+}
+
+.sita-sidebar-link-icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--sita-peach);
+}
+
+.sita-sidebar-link-icon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.sita-sidebar-link.active .sita-sidebar-link-icon {
+    background-color: var(--sita-peach);
+    color: var(--sita-meadow-dark);
+}
+
+.sita-sidebar-link-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.sita-sidebar-account {
+    margin-top: 1.2rem;
+    padding: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.75rem;
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+.sita-sidebar-account-heading {
+    margin-bottom: 0.55rem;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sita-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.sita-sidebar-avatar {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    background-color: var(--sita-peach);
+    color: var(--sita-meadow-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.sita-sidebar-user-text {
+    min-width: 0;
+}
+
+.sita-sidebar-user-name {
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.sita-sidebar-user-sub {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.74rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.sita-sidebar-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.8rem;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid rgba(241, 210, 161, 0.5);
+    border-radius: 0.55rem;
+    background-color: transparent;
+    color: var(--sita-peach);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sita-sidebar-logout:hover,
+.sita-sidebar-logout:focus-visible {
+    background-color: var(--sita-peach);
+    border-color: var(--sita-peach);
+    color: var(--sita-outerspace-dark);
+}
+
+.sita-sidebar-logout:disabled {
+    opacity: 0.65;
+}
+
+.sita-sidebar-logout svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.sita-sidebar-avatar.sita-has-photo {
+    background-color: var(--sita-peach);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    color: transparent;
+}
+
+.sita-sidebar-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    background-color: rgba(12, 96, 56, 0.32);
+    border: 1px solid rgba(241, 210, 161, 0.3);
+    border-radius: 0.55rem;
+    color: var(--sita-peach);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    appearance: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sita-sidebar-profile:hover,
+.sita-sidebar-profile:focus,
+.sita-sidebar-profile:focus-visible,
+.sita-sidebar-profile:active,
+.sita-sidebar-profile.active {
+    background-color: rgba(12, 96, 56, 0.58);
+    border-color: rgba(241, 210, 161, 0.65);
+    color: var(--sita-peach);
+    outline: none;
+}
+
+.sita-sidebar-profile svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: currentColor;
+}
+
+.sita-main {
+    flex: 1;
+}
+
+/* Profil mahasiswa */
+.sita-profile-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 8.5rem;
+    height: 8.5rem;
+    border: 4px solid #FFFFFF;
+    border-radius: 50%;
+    background-color: var(--sita-peach);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-shadow: 0 12px 30px rgba(12, 96, 56, 0.18);
+    color: var(--sita-meadow-dark);
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    overflow: hidden;
+}
+
+.sita-profile-avatar.sita-has-photo {
+    color: transparent;
+}
+
+.sita-profile-role {
+    background-color: var(--sita-surface-soft);
+    border: 1px solid var(--sita-border);
+    color: var(--sita-meadow);
+    font-weight: 600;
+}
+
+.sita-profile-hint {
+    color: var(--sita-text-muted);
+    font-size: 0.78rem;
+}
+
+@media (min-width: 992px) {
+    body.sita-has-sidebar {
+        padding-left: 272px;
+    }
+
+    .sita-sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1030;
+        display: flex;
+        flex-direction: column;
+        width: 272px;
+        max-width: 272px;
+        height: 100vh;
+        visibility: visible !important;
+        transform: none !important;
+        transition: none !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sita-sidebar .offcanvas-header {
+        display: none;
+    }
+
+    .sita-sidebar .sita-sidebar-body {
+        min-height: 100vh;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.sita-has-sidebar {
+        padding-top: 3.75rem;
+    }
+
+    .sita-sidebar {
+        top: 0;
+        bottom: 0;
+        height: 100vh;
+        height: 100dvh;
+        max-height: 100vh;
+        max-height: 100dvh;
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sita-sidebar {
+        width: 86vw;
+        max-width: 86vw;
+    }
+
+    .badge.fs-6 {
+        max-width: 100%;
+        white-space: normal;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Panduan singkat dashboard mahasiswa */
+.sita-guide {
+    border: 1px solid var(--sita-border);
+    border-left: 4px solid var(--sita-meadow);
+    border-radius: 0.75rem;
+    background: linear-gradient(135deg, var(--sita-peach-soft) 0%, #FFFFFF 60%);
+    box-shadow: 0 2px 6px rgba(43, 76, 89, 0.05);
+}
+
+.sita-guide-badge {
+    background-color: var(--sita-peach);
+    color: var(--sita-outerspace-dark);
+}
+
+.sita-guide-accordion {
+    display: grid;
+    gap: 0.7rem;
+}
+
+.sita-guide-item {
+    border: 1px solid var(--sita-border);
+    border-radius: 0.85rem;
+    background-color: var(--sita-card-bg);
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.sita-guide-item:hover {
+    border-color: rgba(12, 96, 56, 0.35);
+    box-shadow: 0 10px 24px rgba(31, 57, 67, 0.07);
+}
+
+.sita-guide-item.is-open {
+    border-color: var(--sita-meadow);
+    background-color: #FFFFFF;
+    box-shadow: 0 14px 30px rgba(12, 96, 56, 0.12);
+}
+
+.sita-guide-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.85rem 1rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sita-guide-trigger:focus-visible {
+    outline: 2px solid var(--sita-mustard);
+    outline-offset: -3px;
+    border-radius: 0.85rem;
+}
+
+.sita-guide-number {
+    flex: 0 0 auto;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    background-image: linear-gradient(140deg, var(--sita-meadow) 0%, var(--sita-meadow-dark) 100%);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 14px rgba(12, 96, 56, 0.24);
+    transition: transform 0.25s ease;
+}
+
+.sita-guide-item.is-open .sita-guide-number {
+    transform: scale(1.06);
+}
+
+.sita-guide-icon {
+    flex: 0 0 auto;
+    width: 2.15rem;
+    height: 2.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.6rem;
+    background-color: var(--sita-peach-soft);
+    color: var(--sita-meadow);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.sita-guide-icon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.sita-guide-item.is-open .sita-guide-icon {
+    background-color: var(--sita-peach);
+    color: var(--sita-outerspace-dark);
+    transform: scale(1.04);
+}
+
+.sita-guide-heading {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.sita-guide-step-title {
+    font-weight: 600;
+    color: var(--sita-outerspace-dark);
+    line-height: 1.3;
+}
+
+.sita-guide-hint {
+    font-size: 0.76rem;
+    color: var(--sita-text-muted);
+}
+
+.sita-guide-chevron {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background-color: var(--sita-surface-soft);
+    color: var(--sita-meadow);
+    transition: transform 0.3s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.sita-guide-chevron svg {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+.sita-guide-item.is-open .sita-guide-chevron {
+    transform: rotate(180deg);
+    background-color: var(--sita-meadow);
+    color: #FFFFFF;
+}
+
+.sita-guide-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s ease;
+}
+
+.sita-guide-item.is-open .sita-guide-panel {
+    grid-template-rows: 1fr;
+}
+
+.sita-guide-panel-inner {
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.sita-guide-item.is-open .sita-guide-panel-inner {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.06s;
+}
+
+.sita-guide-panel-body {
+    margin: 0 1rem 1rem;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--sita-peach);
+    border-radius: 0.55rem;
+    background-color: var(--sita-surface);
+}
+
+.sita-guide-step-text {
+    margin: 0 0 0.7rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--sita-text-muted);
+}
+
+.sita-guide-step-text strong {
+    color: var(--sita-outerspace-dark);
+}
+
+.sita-guide-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sita-meadow);
+    text-decoration: none;
+    transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.sita-guide-cta svg {
+    width: 0.85rem;
+    height: 0.85rem;
+}
+
+.sita-guide-cta:hover,
+.sita-guide-cta:focus-visible {
+    gap: 0.65rem;
+    color: var(--sita-meadow-dark);
+}
+
+@media (max-width: 575.98px) {
+    .sita-guide-trigger {
+        gap: 0.65rem;
+        padding: 0.75rem 0.8rem;
+    }
+
+    .sita-guide-number,
+    .sita-guide-icon {
+        width: 1.95rem;
+        height: 1.95rem;
+    }
+
+    .sita-guide-hint {
+        font-size: 0.72rem;
+    }
+
+    .sita-guide-panel-body {
+        margin: 0 0.8rem 0.85rem;
+        padding: 0.75rem 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sita-guide-item,
+    .sita-guide-number,
+    .sita-guide-icon,
+    .sita-guide-chevron,
+    .sita-guide-panel,
+    .sita-guide-panel-inner,
+    .sita-guide-cta {
+        transition: none;
+    }
+}
+
+/* Cards */
+.sita-card {
+    border: 1px solid var(--sita-border);
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(43, 76, 89, 0.05);
+    background-color: var(--sita-card-bg);
+}
+
+.sita-stat-card {
+    border: 1px solid var(--sita-border);
+    border-top: 3px solid var(--sita-meadow);
+    border-radius: 0.75rem;
+    background-color: var(--sita-card-bg);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.sita-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--sita-mustard);
+    border-top-color: var(--sita-meadow);
+    box-shadow: 0 8px 18px rgba(43, 76, 89, 0.08);
+}
+
+/* Dashboard Mahasiswa */
+.sita-hero-banner {
+    padding: 1.15rem 1.35rem;
+    border: 1px solid var(--sita-border);
+    border-left: 4px solid var(--sita-meadow);
+    border-radius: 0.95rem;
+    background: linear-gradient(135deg, #FFFFFF 0%, #FAF5E8 62%, var(--sita-peach-soft) 100%);
+    box-shadow: 0 6px 20px rgba(31, 57, 67, 0.05);
+}
+
+.sita-hero-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.sita-hero-info {
+    min-width: 0;
+}
+
+.sita-hero-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+    padding: 0.18rem 0.58rem;
+    border-radius: 999px;
+    background-color: rgba(12, 96, 56, 0.1);
+    color: var(--sita-meadow-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.sita-student-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.6rem;
+    font-size: 0.88rem;
+    color: var(--sita-text-muted);
+}
+
+.sita-student-name {
+    font-weight: 600;
+    color: var(--sita-outerspace-dark);
+}
+
+.sita-student-chip {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--sita-surface-soft);
+    border: 1px solid var(--sita-border);
+    color: var(--sita-outerspace);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.sita-student-prodi {
+    color: var(--sita-text-muted);
+}
+
+.sita-hero-period {
+    flex: 0 0 auto;
+}
+
+.sita-period-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(12, 96, 56, 0.22);
+    border-radius: 0.8rem;
+    background-color: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 3px 10px rgba(12, 96, 56, 0.07);
+}
+
+.sita-period-pill-inactive {
+    border-color: rgba(184, 59, 59, 0.28);
+    background-color: #FDF2F2;
+    box-shadow: 0 3px 10px rgba(184, 59, 59, 0.07);
+}
+
+.sita-period-dot {
+    flex: 0 0 auto;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background-color: var(--sita-meadow);
+    box-shadow: 0 0 0 4px rgba(12, 96, 56, 0.14);
+}
+
+.sita-period-pill-inactive .sita-period-dot {
+    background-color: var(--sita-danger);
+    box-shadow: 0 0 0 4px rgba(184, 59, 59, 0.14);
+}
+
+.sita-period-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sita-meadow);
+    line-height: 1.2;
+}
+
+.sita-period-pill-inactive .sita-period-label {
+    color: var(--sita-danger);
+}
+
+.sita-period-name {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--sita-outerspace-dark);
+    line-height: 1.3;
+}
+
+.sita-period-code {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.08rem 0.45rem;
+    border-radius: 999px;
+    background-color: var(--sita-peach-soft);
+    border: 1px solid #E5C48D;
+    color: var(--sita-outerspace-dark);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.sita-stat-tile {
+    box-shadow: 0 3px 12px rgba(43, 76, 89, 0.04);
+}
+
+.sita-stat-kicker {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sita-text-muted);
+}
+
+.sita-stat-card-mustard {
+    border-top-color: var(--sita-mustard);
+}
+
+.sita-stat-card-mustard:hover {
+    border-top-color: var(--sita-mustard-dark);
+}
+
+.sita-stat-card-outerspace {
+    border-top-color: var(--sita-outerspace);
+}
+
+.sita-stat-card-outerspace:hover {
+    border-top-color: var(--sita-outerspace-dark);
+}
+
+.sita-stat-icon-mustard {
+    background-color: rgba(128, 136, 71, 0.14);
+    color: var(--sita-mustard-dark);
+}
+
+.sita-stat-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--sita-outerspace-dark);
+    line-height: 1.25;
+}
+
+.sita-card-elevated {
+    border: 1px solid var(--sita-border);
+    border-radius: 0.95rem;
+    background-color: var(--sita-card-bg);
+    box-shadow: 0 5px 16px rgba(43, 76, 89, 0.05);
+}
+
+.sita-panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--sita-border);
+}
+
+.sita-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.65rem;
+}
+
+.sita-meta-box {
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--sita-border);
+    border-radius: 0.65rem;
+    background-color: var(--sita-surface);
+}
+
+.sita-meta-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sita-text-muted);
+    margin-bottom: 0.15rem;
+}
+
+.sita-meta-value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--sita-outerspace-dark);
+}
+
+.sita-empty-compact {
+    padding: 1.25rem 1rem;
+}
+
+.sita-lecturer-quota-card {
+    border: 1px solid var(--sita-border);
+    border-radius: 0.8rem;
+    padding: 0.8rem 0.95rem;
+    background-color: var(--sita-card-bg);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sita-lecturer-quota-card + .sita-lecturer-quota-card {
+    margin-top: 0.55rem;
+}
+
+.sita-lecturer-quota-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--sita-mustard);
+    box-shadow: 0 5px 12px rgba(43, 76, 89, 0.07);
+}
+
+.sita-quota-bar {
+    height: 8px;
+    border-radius: 999px;
+    background-color: #EAE3D2;
+    overflow: hidden;
+}
+
+.sita-quota-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--sita-meadow) 0%, #168751 100%);
+    transition: width 0.35s ease;
+}
+
+.sita-quota-bar-fill.is-high {
+    background: linear-gradient(90deg, var(--sita-mustard) 0%, #A39A4A 100%);
+}
+
+.sita-quota-bar-fill.is-full {
+    background: var(--sita-outerspace);
+}
+
+@media (max-width: 767.98px) {
+    .sita-hero-period,
+    .sita-period-pill {
+        width: 100%;
+    }
+}
+
+/* Dashboard Kaprodi */
+.sita-stat-icon {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.65rem;
+    background-color: var(--sita-surface-soft);
+    color: var(--sita-meadow);
+}
+
+.sita-stat-icon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.sita-stat-icon-warning {
+    background-color: var(--sita-peach-soft);
+    color: #7A5A1E;
+}
+
+.sita-stat-icon-info {
+    background-color: #EDF3F5;
+    color: var(--sita-outerspace);
+}
+
+.sita-review-item {
+    border: 1px solid var(--sita-border);
+    border-left: 3px solid var(--sita-mustard);
+    border-radius: 0.65rem;
+    padding: 0.9rem;
+    background-color: var(--sita-card-bg);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sita-review-item + .sita-review-item {
+    margin-top: 0.5rem;
+}
+
+.sita-review-item:hover {
+    border-color: var(--sita-mustard);
+    box-shadow: 0 6px 14px rgba(43, 76, 89, 0.07);
+}
+
+.sita-review-title {
+    overflow-wrap: anywhere;
+}
+
+.sita-review-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sita-avatar {
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--sita-peach-soft);
+    border: 1px solid #E5C48D;
+    color: var(--sita-meadow-dark);
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.sita-avatar.sita-has-photo {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: transparent;
+}
+
+.sita-avatar-sm {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.75rem;
+}
+
+.sita-review-label {
+    display: inline-block;
+    min-width: 4.6rem;
+    font-weight: 600;
+    color: var(--sita-text-muted);
+}
+
+.sita-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 2rem 1rem;
+    text-align: center;
+    border: 1px dashed var(--sita-border);
+    border-radius: 0.75rem;
+    background-color: var(--sita-surface-soft);
+    color: var(--sita-text-muted);
+}
+
+.sita-empty-state svg {
+    width: 2rem;
+    height: 2rem;
+    color: var(--sita-meadow);
+}
+
+/* Login */
+.sita-login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at top right, rgba(241, 210, 161, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at bottom left, rgba(12, 96, 56, 0.1) 0%, transparent 45%),
+        var(--sita-surface);
+    padding: 1.5rem;
+}
+
+.sita-login-shell {
+    width: 100%;
+    max-width: 920px;
+    border: 1px solid var(--sita-border);
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 22px 48px rgba(43, 76, 89, 0.12);
+    background-color: var(--sita-card-bg);
+}
+
+.sita-login-aside {
+    background: linear-gradient(155deg, #063E23 0%, var(--sita-meadow) 52%, var(--sita-outerspace) 100%);
+    color: #FFFFFF;
+}
+
+.sita-login-logo {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 1005 / 381;
+    object-fit: cover;
+    object-position: center;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+.sita-login-tip {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(241, 210, 161, 0.22);
+    border-radius: 0.75rem;
+}
+
+.sita-login-tip-title {
+    color: var(--sita-peach);
+    font-weight: 600;
+}
+
+.sita-role-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.35rem;
+    background-color: var(--sita-surface-soft);
+    border: 1px solid var(--sita-border);
+    border-radius: 0.75rem;
+}
+
+.sita-role-btn {
+    border: 0;
+    border-radius: 0.55rem;
+    padding: 0.6rem 0.75rem;
+    font-weight: 600;
+    font-size: 0.925rem;
+    color: var(--sita-outerspace);
+    background-color: transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sita-role-btn:hover {
+    color: var(--sita-meadow-dark);
+    background-color: rgba(241, 210, 161, 0.35);
+}
+
+.sita-role-btn.active {
+    background-color: var(--sita-meadow);
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(12, 96, 56, 0.22);
+}
+
+.sita-login-guide {
+    background-color: var(--sita-peach-soft);
+    border: 1px solid #E5C48D;
+    border-radius: 0.65rem;
+    color: #4E3B14;
+    font-size: 0.875rem;
+}
+
+.sita-password-toggle {
+    border-color: #D7CEB8;
+    color: var(--sita-outerspace);
+    background-color: var(--sita-surface-soft);
+}
+
+.sita-password-toggle:hover {
+    background-color: var(--sita-peach-soft);
+    border-color: var(--sita-mustard);
+    color: var(--sita-outerspace-dark);
+}
+
+/* Buttons */
+.btn-primary {
+    --bs-btn-bg: var(--sita-meadow);
+    --bs-btn-border-color: var(--sita-meadow);
+    --bs-btn-hover-bg: var(--sita-meadow-dark);
+    --bs-btn-hover-border-color: var(--sita-meadow-dark);
+    --bs-btn-active-bg: var(--sita-meadow-dark);
+    --bs-btn-active-border-color: var(--sita-meadow-dark);
+    --bs-btn-disabled-bg: #7AA38F;
+    --bs-btn-disabled-border-color: #7AA38F;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--sita-meadow);
+    --bs-btn-border-color: var(--sita-meadow);
+    --bs-btn-hover-bg: var(--sita-meadow);
+    --bs-btn-hover-border-color: var(--sita-meadow);
+    --bs-btn-active-bg: var(--sita-meadow-dark);
+    --bs-btn-active-border-color: var(--sita-meadow-dark);
+}
+
+.btn-success {
+    --bs-btn-bg: var(--sita-meadow);
+    --bs-btn-border-color: var(--sita-meadow);
+    --bs-btn-hover-bg: var(--sita-meadow-dark);
+    --bs-btn-hover-border-color: var(--sita-meadow-dark);
+    --bs-btn-active-bg: var(--sita-meadow-dark);
+    --bs-btn-active-border-color: var(--sita-meadow-dark);
+}
+
+.btn-secondary {
+    --bs-btn-bg: var(--sita-outerspace);
+    --bs-btn-border-color: var(--sita-outerspace);
+    --bs-btn-hover-bg: var(--sita-outerspace-dark);
+    --bs-btn-hover-border-color: var(--sita-outerspace-dark);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--sita-outerspace);
+    --bs-btn-border-color: #A9B7BD;
+    --bs-btn-hover-bg: var(--sita-outerspace);
+    --bs-btn-hover-border-color: var(--sita-outerspace);
+    --bs-btn-hover-color: #FFFFFF;
+}
+
+.btn-danger {
+    --bs-btn-bg: var(--sita-danger);
+    --bs-btn-border-color: var(--sita-danger);
+    --bs-btn-hover-bg: var(--sita-danger-dark);
+    --bs-btn-hover-border-color: var(--sita-danger-dark);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--sita-danger);
+    --bs-btn-border-color: var(--sita-danger);
+    --bs-btn-hover-bg: var(--sita-danger);
+    --bs-btn-hover-border-color: var(--sita-danger);
+}
+
+.btn-outline-success {
+    --bs-btn-color: var(--sita-meadow);
+    --bs-btn-border-color: var(--sita-meadow);
+    --bs-btn-hover-bg: var(--sita-meadow);
+    --bs-btn-hover-border-color: var(--sita-meadow);
+}
+
+/* Badges */
+.badge.text-bg-primary {
+    background-color: var(--sita-meadow) !important;
+    color: #FFFFFF !important;
+}
+
+.badge.text-bg-success {
+    background-color: var(--sita-meadow) !important;
+    color: #FFFFFF !important;
+}
+
+.badge.text-bg-warning {
+    background-color: var(--sita-peach) !important;
+    color: var(--sita-outerspace-dark) !important;
+    border: 1px solid #E3BE83;
+}
+
+.badge.text-bg-secondary {
+    background-color: var(--sita-outerspace) !important;
+    color: #FFFFFF !important;
+}
+
+.badge.text-bg-danger {
+    background-color: var(--sita-danger) !important;
+    color: #FFFFFF !important;
+}
+
+.badge.text-bg-light {
+    background-color: var(--sita-surface-soft) !important;
+    color: var(--sita-outerspace) !important;
+}
+
+/* Tables */
+.table {
+    --bs-table-color: var(--sita-text);
+    --bs-table-border-color: var(--sita-border);
+    --bs-table-hover-bg: rgba(241, 210, 161, 0.24);
+}
+
+.table > thead.table-light > tr > th {
+    background-color: var(--sita-surface-soft);
+    color: var(--sita-outerspace-dark);
+    border-bottom: 2px solid #D9CEB4;
+    font-weight: 600;
+}
+
+/* Alerts */
+.alert-success {
+    background-color: #E8F4ED;
+    border-color: #B4DAC4;
+    color: #094A2B;
+}
+
+.alert-warning {
+    background-color: var(--sita-peach-soft);
+    border-color: #E5C48D;
+    color: #523B14;
+}
+
+.alert-info {
+    background-color: #EDF3F5;
+    border-color: #C2D4DC;
+    color: var(--sita-outerspace-dark);
+}
+
+.alert-danger {
+    background-color: #FBEAEA;
+    border-color: #E6BABA;
+    color: #7D2323;
+}
+
+.alert-light {
+    background-color: var(--sita-surface-soft);
+    border-color: var(--sita-border);
+    color: var(--sita-text);
+}
+
+/* Form Controls & Focus */
+.form-control,
+.form-select {
+    border-color: #D7CEB8;
+    color: var(--sita-text);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sita-meadow);
+    box-shadow: 0 0 0 0.2rem rgba(12, 96, 56, 0.18);
+}
+
+.form-check-input:checked {
+    background-color: var(--sita-meadow);
+    border-color: var(--sita-meadow);
+}
+
+/* Timeline & Progress */
+.sita-timeline {
+    position: relative;
+    padding-left: 1.25rem;
+    border-left: 2px solid #CFC6AE;
+}
+
+.sita-timeline-item {
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.sita-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.sita-timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -1.6rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--sita-meadow);
+    border: 2px solid var(--sita-card-bg);
+    box-shadow: 0 0 0 2px var(--sita-mustard);
+}
+
+.sita-progress {
+    height: 8px;
+    border-radius: 999px;
+    background-color: #EAE3D2;
+}
+
+.sita-progress .progress-bar.bg-secondary {
+    background-color: var(--sita-mustard) !important;
+}
+
+/* Code & Links */
+code {
+    color: var(--sita-outerspace);
+}
+
+/* Footer */
+.sita-footer {
+    border-top: 1px solid var(--sita-border);
+    background-color: var(--sita-surface-soft);
+    color: var(--sita-text-muted);
+    font-size: 0.875rem;
+}
+
+.sita-pre-wrap {
+    white-space: pre-wrap;
+    word-break: break-word;
+}

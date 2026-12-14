@@ -1,0 +1,29 @@
+Options -Indexes
+
+# Blokir akses HTTP langsung ke direktori database
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^database(/|$) - [NC,F,L]
+</IfModule>
+
+# Blokir akses langsung ke dokumentasi, skema SQL, dan file konfigurasi/log
+<FilesMatch "(?i)\.(md|sql|log|bak|ini|env)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Blokir file tersembunyi seperti .htaccess atau .env
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
